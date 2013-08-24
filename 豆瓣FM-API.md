@@ -28,7 +28,7 @@
 
 * Response ( `application/json` )
 
-    * 登录成功``
+    * 登录成功
 
 ```json
 {
