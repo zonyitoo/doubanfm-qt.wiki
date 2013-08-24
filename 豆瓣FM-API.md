@@ -222,12 +222,6 @@
       <td>短报告</td>
    </tr>
    <tr>
-      <td>s</td>
-      <td>sid</td>
-      <td>skip，歌曲正在播放，队列中还有歌曲，适用于用户点击下一首</td>
-      <td>短报告</td>
-   </tr>
-   <tr>
       <td>u</td>
       <td>sid</td>
       <td>unrate，歌曲正在播放，标记取消喜欢当前歌曲</td>
