@@ -55,7 +55,7 @@
 
 ## 获取频道列表
 
-这个接口获取的频道列表是一个比较固定的列表，并非douban.fm网页版上那么多样的列表。网页版的频道列表是直接服务器生成在HTML里面的，无法获得，但它的`channel_id`可以用，如有兴趣可把这些`channel_id`收集起来。
+这个接口获取的频道列表是一个比较固定的列表，并非douban.fm网页版上那么多样的列表。网页版的频道列表是直接服务器生成在HTML里面的，无法直接获得（可使用爬虫），但它的`channel_id`可以用，如有兴趣可把这些`channel_id`收集起来。
 
 * URL: `http://www.douban.com/j/app/radio/channels`
 
@@ -160,7 +160,7 @@
       <td>非必选</td>
       <td>string</td>
       <td>最近播放列表</td>
-      <td>单次报告曲目播放状态，其格式是 <code>|sid:报告类型</code> </td>
+      <td>单次报告曲目播放状态，其格式是 <code>|sid:报告类型|sid:报告类型</code> </td>
    </tr>
    <tr>
       <td>channel</td>
