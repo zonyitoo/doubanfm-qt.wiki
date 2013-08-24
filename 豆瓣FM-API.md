@@ -2,8 +2,6 @@
 
 * 以下的分析只是通过抓包，并结合网上前人的研究，猜测参数的作用
 
-以下分析的 douban.fm 接口使用的是 [http://douban.fm/radio](http://douban.fm/radio) 这一个小播放器，它是一个flash写的小播放器，豆瓣用它来开发了 AIR 版桌面客户端。
-
 ## 登录接口
 
 使用 douban.fm 并不需要使用豆瓣的 OAuth 认证，只需要简单地把用户名密码 POST 过去，并保存 Token 和 Expire 即可。
