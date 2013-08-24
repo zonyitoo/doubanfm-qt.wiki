@@ -31,22 +31,22 @@
     * 登录成功``
 
 ```json
-      {
-            "user_id": "<user_id>",
-            "err": "ok",
-            "token": "<token_string>",
-            "expire": "<expire_time_in_millisecond>",
-            "r": 0,
-            "user_name": "钟小腾",
-            "email": "<user_account>"
-        }
+{
+    "user_id": "<user_id>",
+    "err": "ok",
+    "token": "<token_string>",
+    "expire": "<expire_time_in_millisecond>",
+    "r": 0,
+    "user_name": "钟小腾",
+    "email": "<user_account>"
+}
 ```
 
     * 登录失败
 
 ```json
-        {
-            "r": 1,
-            "err": "wrong_password"
-        }
+{
+    "r": 1,
+    "err": "wrong_password"
+}
 ```
