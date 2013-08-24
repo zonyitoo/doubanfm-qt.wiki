@@ -51,7 +51,7 @@
 
 在获得`user_id`，`token`和`expire`后，保存起来，在使用获取歌曲列表、红心等API时，把它们放到请求参数中即可。
 
-*若使用http://douban.fm这个页面所使用的接口，则需要先获取Cookies，并在每次请求都要发Cookies，相对比较麻烦*
+*若使用 http://douban.fm 这个页面所使用的接口，则需要先获取Cookies，并在每次请求都要发Cookies，相对比较麻烦*
 
 ## 获取频道列表
 
