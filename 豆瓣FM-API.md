@@ -5,7 +5,6 @@
 
 以下分析的 douban.fm 接口使用的是 [http://douban.fm/radio](http://douban.fm/radio) 这一个小播放器，它是一个flash写的小播放器，豆瓣用它来开发了 AIR 版桌面客户端。
 
-# API
 ## 登录接口
 
 使用 douban.fm 并不需要使用豆瓣的 OAuth 认证，只需要简单地把用户名密码 POST 过去，并保存 Token 和 Expire 即可。
@@ -28,7 +27,7 @@
 
 * Response ( `application/json` )
 
-    * 登录成功
+登录成功（`r`的值为`0`）
 
 ```json
 {
@@ -42,7 +41,7 @@
 }
 ```
 
-    * 登录失败
+登录失败（`r`为`1`，`err`会给出错误原因）
 
 ```json
 {
