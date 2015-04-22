@@ -188,8 +188,8 @@
    <tr>
       <td>b</td>
       <td>sid</td>
-      <td>bye，不再播放</td>
-      <td>短报告</td>
+      <td>bye，不再播放，并放回一个新的歌曲列表</td>
+      <td>长报告</td>
    </tr>
    <tr>
       <td>e</td>
