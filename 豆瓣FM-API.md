@@ -88,6 +88,7 @@
             "name_en": "Euro-American"
         },
         ...
+    ]
 }
 ```
 
@@ -262,7 +263,7 @@
             "like": 1
         },
         ...
-    }
+    ]
 }
 ```
 
@@ -284,3 +285,44 @@
 * `albumtitle` 专辑名
 * `like` 是否已喜欢，0为false，1为true
 
+## 歌词
+
+* URL: `http://api.douban.com/v2/fm/lyric`
+
+* Method: `POST`
+
+* Arguments:
+
+<table width="100%">
+  <tr>
+     <td>参数名</td>
+     <td>是否必选</td>
+     <td>参数类型</td>
+     <td>值</td>
+     <td>备注</td>
+  </tr>
+  <tr>
+    <td>sid</td>
+    <td>是</td>
+    <td>int</td>
+    <td>歌曲的sid</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>ssid</td>
+    <td>是</td>
+    <td>string</td>
+    <td>歌曲的ssid</td>
+    <td></td>
+  </tr>
+</table>
+
+* Response (`application/json`):
+
+```json
+{
+    "lyric": "歌词正文",
+    "name": "歌名",
+    "sid": "sid"
+}
+```
