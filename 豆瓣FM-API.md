@@ -12,7 +12,7 @@
 
 * Arguments: 
     
-    * `app_name`: `radio_desktop_win`
+    * `app_name`: `radio_android`
     
     * `version`: `100`
     
@@ -116,7 +116,7 @@
       <td>app_name</td>
       <td>必选</td>
       <td>string</td>
-      <td>radio_desktop_win</td>
+      <td>radio_android</td>
       <td>固定</td>
    </tr>
    <tr>
@@ -326,3 +326,7 @@
     "sid": "sid"
 }
 ```
+
+## Note
+
+2015年11月，豆瓣关闭了其桌面音乐播放器服务，导致接口不能使用。但将 `radio_desktop_radio` 改为 `radio_android` 即可使用（#41)。
