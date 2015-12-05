@@ -329,4 +329,4 @@
 
 ## Note
 
-2015年11月，豆瓣关闭了其桌面音乐播放器服务，导致接口不能使用。但将 `radio_desktop_radio` 改为 `radio_android` 即可使用（#41）。
+2015年11月，豆瓣关闭了其桌面音乐播放器服务，导致接口不能使用。但将 `radio_desktop_win` 改为 `radio_android` 即可使用（#41）。
