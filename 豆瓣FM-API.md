@@ -287,9 +287,9 @@
 
 ## 歌词
 
-* URL: `http://api.douban.com/v2/fm/lyric`
+* URL: `http://douban.fm/j/v2/lyric`
 
-* Method: `POST`
+* Method: `GET`
 
 * Arguments:
 
@@ -329,4 +329,5 @@
 
 ## Note
 
+2016年11月，歌词接口改为了GET，测试了POST已经不可用。
 2015年11月，豆瓣关闭了其桌面音乐播放器服务，导致接口不能使用。但将 `radio_desktop_win` 改为 `radio_android` 即可使用（#41）。
