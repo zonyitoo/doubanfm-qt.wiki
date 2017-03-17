@@ -6,17 +6,29 @@
 
 使用 douban.fm 并不需要使用豆瓣的 OAuth 认证，只需要简单地把用户名密码 POST 过去，并保存 Token 和 Expire 即可。
 
-* URL: `http://www.douban.com/j/app/login`
+* URL: `https://www.douban.com/service/auth2/token`
 
 * Method: `POST`
 
 * Arguments: 
     
-    * `app_name`: `radio_android`
+    * `apikey`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `client_id`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `client_secret`: `cde5d61429abcd7c`
+
+    * `udid`: `b88146214e19b8a8244c9bc0e2789da68955234d`
+      
+    * `douban_udid`: `b635779c65b816b13b330b68921c0f8edc049590`
+
+    * `device_id`: `b88146214e19b8a8244c9bc0e2789da68955234d`
+
+    * `grant_type`: `password`
+
+    * `redirect_uri`: `http://www.douban.com/mobile/fm`
     
-    * `version`: `100`
-    
-    * `email`: `用户帐号`
+    * `username`: `用户帐号`
     
     * `password`: `明文密码`
 
@@ -24,84 +36,227 @@
 
 * Response ( `application/json` )
 
-登录成功（`r`的值为`0`）
+登录成功
 
 ```json
 {
-    "user_id": "<user_id>",
-    "err": "ok",
-    "token": "<token_string>",
-    "expire": "<expire_time_in_millisecond>",
-    "r": 0,
-    "user_name": "钟小腾",
-    "email": "<user_account>"
+    "access_token": "21a0867e86f16fb464e1937b94d44f1w",
+    "douban_user_id": 145636941,
+    "douban_user_name": "xxxx",
+    "expires_in": 7775999,
+    "refresh_token": "77bc1538a652d3b867343fa9f2f87b18"
 }
 ```
 
-登录失败（`r`为`1`，`err`会给出错误原因）
 
-```json
-{
-    "r": 1,
-    "err": "wrong_password"
-}
-```
+在获得`access_token`和`expire`后，保存起来，`expire` 应该是默认的90天的过期时间, 在使用获取歌曲列表、红心等API时，需要在相应的请求header里面添加`Authorization`字段，对应的值是`Bearer `+ `access_token`， 注意`Bearer`后面是有空格的，例如 `Bearer 21a0867e86f16fb464e1937b94d44f1w`。
 
-在获得`user_id`，`token`和`expire`后，保存起来，在使用获取歌曲列表、红心等API时，把它们放到请求参数中即可。
-
-*若使用 http://douban.fm 这个页面所使用的接口，则需要先获取Cookies，并在每次请求都要发Cookies，相对比较麻烦*
 
 ## 获取频道列表
 
-这个接口获取的频道列表是一个比较固定的列表，并非douban.fm网页版上那么多样的列表。网页版的频道列表是直接服务器生成在HTML里面的，无法直接获得（可使用爬虫），但它的`channel_id`可以用，如有兴趣可把这些`channel_id`收集起来。
+这个接口获取的频道列表是对应客户端上的第一个Tab。
+[测试](https://api.douban.com/v2/fm/app_channels?alt=json&apikey=02646d3fb69a52ff072d47bf23cef8fd&app_name=radio_iphone&client=s%3Amobile%7Cy%3AiOS%2010.2%7Cf%3A115%7Cd%3Ab88146214e19b8a8244c9bc0e2789da68955234d%7Ce%3AiPhone7%2C1%7Cm%3Aappstore&douban_udid=b635779c65b816b13b330b68921c0f8edc049590&icon_cate=xlarge&udid=b88146214e19b8a8244c9bc0e2789da68955234d&version=115)
 
-* URL: `http://www.douban.com/j/app/radio/channels`
+* URL: `https://api.douban.com/v2/fm/app_channels`
 
 * Method: `GET`
 
-* Arguments: None
+* Arguments: 
+
+    * `alt`: `json`
+
+    * `app_name`: `radio_iphone`
+
+    * `apikey`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `client`: `s:mobile|y:iOS 10.2|f:115|d:b88146214e19b8a8244c9bc0e2789da68955234d|e:iPhone7,1|m:appstore`
+
+    * `client_id`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `icon_cate`: `xlarge`
+
+    * `udid`: `b88146214e19b8a8244c9bc0e2789da68955234d`
+      
+    * `douban_udid`: `b635779c65b816b13b330b68921c0f8edc049590`
+
+    * `version`: `115`
 
 * Response ( `application/json` ):
 
 ```json
 {
-    "channels": [
+    "groups": [
         {
-            "name": "私人兆赫",
-            "seq_id": 0,
-            "abbr_en": "My",
-            "channel_id": 0,
-            "name_en": "Personal Radio"
+            "chls": [
+                {
+                    "style": {
+                        "display_text": "",
+                        "bg_color": "0x499884",
+                        "layout_type": 1,
+                        "bg_image": ""
+                    },
+                    "intro": "我的个性化音乐频道",
+                    "name": "我的私人",
+                    "song_num": 0,
+                    "collected": "disabled",
+                    "cover": "https://img3.doubanio.com/f/fm/11bed977076d721fb66ef6c2f2cfb66ae79ed07a/pics/fm/default_personal_channel_cover.png",
+                    "id": 0
+                }, {
+                    "style": {
+                        "bg_color": "0xe06b59",
+                        "layout_type": 2,
+                        "bg_image": ""
+                    },
+                    "intro": "豆瓣好评音乐精选",
+                    "name": "豆瓣精选",
+                    "collected": "disabled",
+                    "cover": "https://img3.doubanio.com/f/fm/c1f6362114965225752341e9291a4b2f39f78cfb/pics/fm/channel_selected_cover.png",
+                    "id": -10
+                }
+            ],
+            "group_id": 0,
+            "group_name": ""
         },
-        {
-            "name": "华语",
-            "seq_id": 1,
-            "abbr_en": "CH",
-            "channel_id": 1,
-            "name_en": "Chinese"
-        },
-        {
-            "name": "欧美",
-            "seq_id": 2,
-            "abbr_en": "EN",
-            "channel_id": 2,
-            "name_en": "Euro-American"
-        },
-        ...
-    ]
+...
+ ]
 }
+
 ```
 
-如上可看出，有频道名，有`channel_id`，这个id用于请求相应的歌曲列表。`seq_id`只是一个简单的列表排序`index`，可忽略
+基本上是几个大分组，比如`单曲`, `风格流派`, `语言年代`...
 
 ## 歌曲列表
 
-歌曲列表的获取最为复杂，其参数也比较多
+歌曲列表参数比较多, 登录与否主要看header的`Authorization`字段，在我测试的时候发现和userid基本没有关系... [测试](https://api.douban.com/v2/fm/playlist?alt=json&apikey=02646d3fb69a52ff072d47bf23cef8fd&app_name=radio_iphone&channel=10&client=s%3Amobile%7Cy%3AiOS%2010.2%7Cf%3A115%7Cd%3Ab88146214e19b8a8244c9bc0e2789da68955234d%7Ce%3AiPhone7%2C1%7Cm%3Aappstore&douban_udid=b635779c65b816b13b330b68921c0f8edc049590&formats=aac&kbps=128&pt=0.0&type=n&udid=b88146214e19b8a8244c9bc0e2789da68955234d&version=115)
 
-* URL: `http://www.douban.com/j/app/radio/people`
+* URL: `https://api.douban.com/v2/fm/playlist`
 
 * Method: `GET`
 
+* Header: 
+
+    //未登录的不填
+    * `Authorization`: `Bearer 21a0867e86f16fb464e1937b94d44f1w`
+
+* Arguments:
+
+    * `channel`: `填写对应的channel id`
+
+    * `from`: `mainsite`
+
+    * `pt`: `0.0`
+
+    * `kbps`: `128`
+
+    * `formats`: `aac`
+  
+    * `alt`: `json`
+
+    * `app_name`: `radio_iphone`
+
+    * `apikey`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `client`: `s:mobile|y:iOS 10.2|f:115|d:b88146214e19b8a8244c9bc0e2789da68955234d|e:iPhone7,1|m:appstore`
+
+    * `client_id`: `02646d3fb69a52ff072d47bf23cef8fd`
+
+    * `icon_cate`: `xlarge`
+
+    * `udid`: `b88146214e19b8a8244c9bc0e2789da68955234d`
+      
+    * `douban_udid`: `b635779c65b816b13b330b68921c0f8edc049590`
+
+    * `version`: `115`
+* Response ( `application/json` ):
+
+```json
+
+{
+    "warning": "user_is_ananymous",
+    "r": 0,
+    "version_max": 116,
+    "is_show_quick_start": 0,
+    "song": [
+        {
+            "albumtitle": "The Princess Diaries 2: Royal Engagement",
+            "url": "http://mr3.doubanio.com/764cb746b8dfa264b39aa5513c8bc4fb/0/fm/song/p1439388_128k.mp4",
+            "file_ext": "mp4",
+            "album": "/subject/1765409/",
+            "ssid": "98c4",
+            "title": "Because You Live",
+            "sid": "1439388",
+            "sha256": "fd651e012a7c45bc5c9e582d06c88d44fdb845d6d2ae9b2515343e3eafb0e4a7",
+            "status": 0,
+            "picture": "http://img3.doubanio.com/lpic/s2837777.jpg",
+            "update_time": 1470126128,
+            "alert_msg": "",
+            "public_time": "2004",
+            "singers": [
+                {
+                    "style": [],
+                    "name": "Jesse McCartney",
+                    "region": [
+                        "美国"
+                    ],
+                    "name_usual": "Jesse McCartney",
+                    "genre": [
+                        "Pop"
+                    ],
+                    "avatar": "http://img7.doubanio.com/img/fmadmin/large/32852.jpg",
+                    "related_site_id": 0,
+                    "is_site_artist": false,
+                    "id": "2558"
+                },
+                {
+                    "style": [],
+                    "name": "Various Artists",
+                    "region": [
+                        "欧美"
+                    ],
+                    "name_usual": "Various Artists",
+                    "genre": [
+                        "Pop",
+                        "Rock",
+                        "Electronic"
+                    ],
+                    "avatar": "http://img7.doubanio.com/img/fmadmin/large/2118995.jpg",
+                    "related_site_id": 0,
+                    "is_site_artist": false,
+                    "id": "0"
+                }
+            ],
+            "like": 0,
+            "artist": "Various Artists / Jesse McCartney",
+            "is_royal": false,
+            "subtype": "",
+            "length": 199,
+            "release": {
+                "link": "https://douban.fm/album/1765409gb789",
+                "id": "1765409",
+                "ssid": "b789"
+            },
+            "aid": "1765409",
+            "kbps": "128"
+        },
+...
+  ]
+}
+
+```
+
+列出来的返回字段可能不全，建议点击`测试`直接看结果。
+
+## 歌曲操作上报
+
+歌曲操作的上报最为复杂，其参数也比较多
+
+* URL: `https://api.douban.com/v2/fm/playlist`
+
+* Method: `GET`
+* Header: 
+
+    //未登录的不填
+    * `Authorization`: `Bearer 21a0867e86f16fb464e1937b94d44f1w`
 * Arguments:
 
 <table width="100%">
@@ -287,7 +442,7 @@
 
 ## 歌词
 
-* URL: `http://douban.fm/j/v2/lyric`
+* URL: `https://api.douban.com/v2/fm/lyric`
 
 * Method: `GET`
 
@@ -329,5 +484,6 @@
 
 ## Note
 
+* 2017年3月，接口升级为v2。
 * 2016年11月，歌词接口改为了GET，测试了POST已经不可用。
 * 2015年11月，豆瓣关闭了其桌面音乐播放器服务，导致接口不能使用。但将 `radio_desktop_win` 改为 `radio_android` 即可使用（#41）。
